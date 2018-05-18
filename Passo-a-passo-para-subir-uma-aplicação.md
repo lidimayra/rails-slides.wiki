@@ -1,3 +1,5 @@
+## 1. Renderização de view
+
 Iniciar rails app e mover para o diretório criado:
 
 ```
@@ -10,75 +12,55 @@ $ rails server
 ```
 
 Abrir o navegador e acessar http://localhost:3000/
-
 Temos um servidor rodando. Este é um servidor interno.
 
-Listar os arquivos criados automaticamente pelo Rails.
-
-Gerar controller:
+Gerar um controller:
+```
 $ rails generate controller posts
+```
 
-Acesso navegador: http://localhost:3000/posts
-e mostro a tela de erro indicando que não há rota.
+Agora, ao acessar no navegador o endereço http://localhost:3000/posts, é possível perceber uma tela de erro indicando que não há uma rota definida para este caminho.
 
-Abro config/routes e insiro a rota
+Abrir o arquivo `config/routes.yml` e inserir a rota:
+```ruby
 resources :posts
+```
 
-Acesso navegador: http://localhost:3000/posts
-E mostro a tela de erro indicando que não há ação index.
+Ao acessar no navegador o endereço http://localhost:3000/posts, ainda há um erro, porém diferente do anterior. A mensagem indica que não há uma ação _index_ definida.
 
-Abro o controller e adiciono a action index:
+Abrir o controller e adicionar a ação _index_:
+```ruby
 def index
   render plain: "Hello"
 end
+```
 
-Acesso navegador: http://localhost:3000/posts
-E mostro a tela contendo a string digitada.
+Acessar no navegador o endereço http://localhost:3000/posts. A string digitada é exibida na tela.
 
-Removo a action index e crio um index.html
-<h1><center>Olá</center></h1>
+Remover a action index do controller e criação de um `index.html` dentro da pasta `app/views/posts/`
+```html
+<h1>
+    <center>Olá</center>
+</h1>
+```
 
-Atenção para o conceito de convenção sobre configuração.
-Percebam que para renderizar uma string em uma tela, eu não necessitei configurar o caminho inteiro passo-a-passo.
-Ao definir uma action denominada index, é convencionado que suas instruções seja disponibilizadas na listagem dos recursos (nesse caso os posts)
-E mesmo sem ter a action index, se eu tenho um index.html, o seu conteúdo é exibido diretamente.
+---
 
--------------------------------
+## 2. Trabalhando com Models
 
-Trabalhando com Models
+Gerar um post utilizando o scaffold:
+```
 $ rails generate scaffold post titulo:string descricao:text lancamento:date
+```
 
-Pergunta se eu quero sobrescrever. Confirmo.
-Abro o navegador e mostro a tela de erro e exibo o erro de migrações pendentes.
+Como os arquivos de renderização com o mesmo nome já foram criados no passo anterior, é exibida uma pergunta se os arquivos devem ser sobrescritos. Confirmar.
 
-Rodo as migrações:
-rake db:migrate
+Ao acessar no navegador o endereço http://localhost:3000/posts, há um erro informando as migrações pendentes.
 
-Acesso navegador: http://localhost:3000/posts
-Exibo a criação, listagem, visualização, edição e remoção de elementos.
+Para rodar as migrações:
+```
+$ rake db:migrate
+```
 
-Toda a interface foi criada pela magia do scaffold.
-
---------
-
-Posso abrir qualquer arquivo (como posts/index.html.erb) e customizá-lo da forma que for melhor.
-
---------
-
-Validações:
-Salvo um post com titulo em branco.
-
-Inclusão de validação:
-Abro o model post e adiciono:
-validates :titulo, presence: true
-
-Tento salvar um post sem título e exibo o erro
-
------------
-
-log
-visualizar o SQL sendo executado
-
------------
-
-rails console
+Acessar http://localhost:3000/posts.
+É possível criar, listar, visualizar, editar e remover os elementos criados utilizando a interface disponível.
