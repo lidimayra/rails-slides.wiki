@@ -1,16 +1,15 @@
-Criar rails app:
-$ rails new rails-app
+Iniciar rails app e mover para o diretório criado:
 
-Mover para a pasta criada:
-$ cd rails-app
+```
+$ rails new rails-app && cd rails-app
+```
 
 Subir o servidor Rails:
+```
 $ rails server
+```
 
-Verificar o servidor funcionando. O único prerequisito é possuir o Ruby on Rails instalado.
-
-Abrir o navegador e acessar:
-http://localhost:3000/
+Abrir o navegador e acessar http://localhost:3000/
 
 Temos um servidor rodando. Este é um servidor interno.
 
