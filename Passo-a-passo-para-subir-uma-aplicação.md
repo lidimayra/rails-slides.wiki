@@ -50,7 +50,7 @@ Remover a action index do controller e criação de um `index.html` dentro da pa
 
 Gerar um post utilizando o scaffold:
 ```
-$ rails generate scaffold aluno nome:string observacoes:text data_de_registro:date
+$ rails generate scaffold aluno nome:string observacoes:text data_de_inicio:date
 ```
 
 Como os arquivos de renderização com o mesmo nome já foram criados no passo anterior, é exibida uma pergunta se os arquivos devem ser sobrescritos. Confirmar.
